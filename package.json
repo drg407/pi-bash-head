@@ -1,0 +1,47 @@
+{
+	"name": "pi-bash-head",
+	"version": "0.1.0",
+	"description": "Bash head preview and temp-output sweeper for the pi coding agent: prepends the first lines of truncated bash output (read from the full-output temp file) and deletes stale pi-bash-*/pi-output-* temp logs on session start.",
+	"keywords": [
+		"pi-package",
+		"pi",
+		"coding-agent",
+		"extension",
+		"bash",
+		"truncation",
+		"cleanup"
+	],
+	"type": "module",
+	"license": "MIT",
+	"author": "David Guevara",
+	"pi": {
+		"extensions": ["./src/index.ts"]
+	},
+	"peerDependencies": {
+		"@earendil-works/pi-coding-agent": ">=1.5.0",
+		"@earendil-works/pi-ai": ">=0.1.0",
+		"@earendil-works/pi-tui": ">=0.1.0"
+	},
+	"peerDependenciesMeta": {
+		"@earendil-works/pi-coding-agent": {
+			"optional": true
+		},
+		"@earendil-works/pi-ai": {
+			"optional": true
+		},
+		"@earendil-works/pi-tui": {
+			"optional": true
+		}
+	},
+	"devDependencies": {
+		"@earendil-works/pi-ai": "latest",
+		"@earendil-works/pi-coding-agent": "latest",
+		"@earendil-works/pi-tui": "latest",
+		"@types/node": "^22.0.0",
+		"typescript": "7.1.2"
+	},
+	"scripts": {
+		"test": "node --experimental-strip-types test/core.test.ts && node --experimental-strip-types test/index.test.ts && node --experimental-strip-types test/sweep.test.ts",
+		"typecheck": "tsc --noEmit"
+	}
+}
